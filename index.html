@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hashtag Goodwill Feedback Helper</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== GLOBAL RESET ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ==================== COLOR VARIABLES ==================== */
+        :root {
+            --red: #FF3B57;
+            --sky-blue: #51d5fa;
+            --white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-hover: 0 12px 40px rgba(0, 201, 255, 0.25);
+        }
+
+        /* ==================== BODY STYLING ==================== */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--sky-blue);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 2px, transparent 2px);
+            background-size: 50px 50px;
+            animation: movePattern 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* ==================== CONTAINER ==================== */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.6s ease-in-out;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Glowing border effect */
+        .container::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 24px;
+            background: var(--white);
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--sky-blue);
+            border-radius: 2px;
+        }
+
+        .header p {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            font-weight: 400;
+            margin-top: 25px;
+        }
+
+        /* ==================== FEEDBACK CARDS GRID ==================== */
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* ==================== INDIVIDUAL CARD ==================== */
+        .feedback-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 2px solid transparent;
+            border-radius: 18px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Card hover effect */
+        .feedback-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border: 2px solid var(--sky-blue);
+        }
+
+        /* Decorative corner accent */
+        .feedback-card::before {
+            content: '✨';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            opacity: 0.2;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-card:hover::before {
+            opacity: 0.6;
+            transform: rotate(20deg) scale(1.2);
+        }
+
+        /* ==================== FEEDBACK TEXT ==================== */
+        .feedback-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            padding-left: 15px;
+        }
+
+        /* Quote icon styling */
+        .feedback-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--sky-blue);
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            opacity: 0.15;
+            font-family: Georgia, serif;
+            font-weight: bold;
+        }
+
+        /* ==================== COPY BUTTON ==================== */
+        .copy-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(255, 59, 87, 0.4);
+            position: relative;
+        }
+
+        /* Button hover */
+        .copy-btn:hover {
+            background: var(--sky-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(118, 218, 246, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-top: 20px;
+            border-top: 2px solid var(--bg-light);
+        }
+
+        .footer span {
+            color: var(--red);
+            font-size: 1.3rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        /* ==================== TOAST NOTIFICATION ==================== */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(40px);
+            min-width: 340px;
+            max-width: 90vw;
+            background: #FFD6E8;
+            color: #2d3748;
+            padding: 22px 38px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.18rem;
+            letter-spacing: 0.01em;
+            box-shadow: 0 12px 40px 0 rgba(0, 201, 255, 0.25), 0 4px 12px 0 rgba(255,179,193,0.30);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s, transform 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 3px solid #fff;
+        }
+
+        .toast.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast::before {
+            content: '✓';
+            font-size: 1.3rem;
+            font-weight: bold;
+            animation: checkPulse 0.6s ease;
+        }
+
+        /* Hide default checkmark when using custom toast message */
+        .toast.custom::before {
+            content: none;
+        }
+
+        @keyframes checkPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        @keyframes slideInBounce {
+            0% {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            60% {
+                transform: translateX(-20px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .feedback-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .toast {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <div class="container">
+        <!-- HEADER SECTION -->
+        <div class="header">
+            <h1>Hashtag Goodwill Feedback Helper</h1>
+            <p>Pick a feedback and click Copy & Post to share your review!</p>
+        </div>
+
+        <!-- FEEDBACK CARDS GRID -->
+        <div class="feedback-grid" id="feedbackGrid">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+           Powered by Hashtag Goodwill
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+        <span style="font-size:1.7em;line-height:1;">🎉</span>
+        <span>🥳 Your feedback has been received! <b>HASHTAG GOODWILL</b> appreciates your support <a href="https://hashtaggoodwill.com" target="_blank" style="color:#fff;text-decoration:underline;font-weight:600;">visit us at hashtaggoodwill.com</a> 🚀</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Sample feedback messages array
+        const feedbackMessages = [
+            "I appreciate how they took the time to understand my needs. Their end-to-end support was just what I needed to improve my online presence.",
+            "Absolutely love my new website! The team at Hashtag Goodwill made the entire process enjoyable and stress-free. Would recommend them to any entrepreneur.",
+            "I reached out for SEO services, and they delivered! My site's ranking has improved a lot. Really grateful for their expertise!",
+            "As a first-time buyer of digital marketing services, I was nervous. But Hashtag Goodwill made it easy, and I'm thrilled with the results!",
+            "Their content marketing has truly set my brand apart. I've seen positive feedback from customers, and I owe it all to Hashtag Goodwill!",
+            "Amazing experience working with such a dedicated team! They were always available to answer my questions and guide me through the process.",
+            "Highly recommend Hashtag Goodwill for website development! They turned my vision into reality and completed it well ahead of schedule.",
+            "Hashtag Goodwill really understands the local market. Their innovative ideas for my business have proven successful in reaching my target audience.",
+            "I couldn't believe the difference Hashtag Goodwill made with their digital campaigns. My business has seen more inquiries than ever!",
+            "Their performance marketing team was instrumental in my recent product launch. The results were fantastic! Thank you, Hashtag Goodwill!",
+            "The SEO team at Hashtag Goodwill boosted my website ranking in just a few weeks! Amazing insights, perfect keyword strategy, and consistent updates!"
+        ];
+
+        // Google Reviews URL
+        const googleReviewURL = 'https://www.google.com/search?sca_esv=287ad10b47f6d4df&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E7wEygirA9lEBXFcAxrmJMCGwSMuhmOAQInlGoa3vLlcjS3vGTbiFid5uJ4cBCR57prKb1mdJhnLNGDcmJ99UkqQ6eYt3IwDedYOUckOqVumYPtSIA%3D%3D&q=Hashtag+Goodwill+Reviews&sa=X&ved=2ahUKEwiy6Yj2gq6QAxXdhq8BHdyPANUQ0bkNegQIIRAE&biw=1528&bih=738&dpr=1.25#lrd=0x3bc2eb410a6120f5:0xd9597884a69963c1,3,,,,';
+
+        // Get DOM elements
+        const feedbackGrid = document.getElementById('feedbackGrid');
+        const toast = document.getElementById('toast');
+
+        // Generate feedback cards dynamically
+        function generateCards() {
+            feedbackMessages.forEach((message, index) => {
+                // Create card element
+                const card = document.createElement('div');
+                card.className = 'feedback-card';
+                
+                // Card HTML structure - using data attribute instead of inline onclick
+                const messageEscaped = message.replace(/`/g, '\\`').replace(/\$/g, '\\$');
+                card.innerHTML = `
+                    <div class="feedback-text">${message}</div>
+                    <button class="copy-btn" data-message="${message.replace(/"/g, '&quot;')}">
+                        📋 Copy & Post
+                    </button>
+                `;
+                
+                // Add click event listener to button
+                const button = card.querySelector('.copy-btn');
+                button.addEventListener('click', function() {
+                    const msg = this.getAttribute('data-message');
+                    copyAndRedirect(msg);
+                });
+                
+                // Add animation delay for staggered effect
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Append to grid
+                feedbackGrid.appendChild(card);
+            });
+        }
+
+        // Escape quotes for HTML attribute
+        function escapeQuotes(str) {
+            return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        // Copy text and redirect to Google Reviews
+        function copyAndRedirect(text) {
+            console.log('Copy button clicked!', text); // Debug log
+            
+            // Try modern Clipboard API first
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        console.log('Copied successfully!');
+                        showToast();
+                        redirectToGoogle();
+                    })
+                    .catch((err) => {
+                        console.log('Clipboard API failed, using fallback', err);
+                        // Fallback method
+                        fallbackCopy(text);
+                    });
+            } else {
+                console.log('Clipboard API not available, using fallback');
+                // Fallback for older browsers
+                fallbackCopy(text);
+            }
+        }
+
+        // Fallback copy method using textarea
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            textarea.style.top = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                console.log('execCommand result:', successful);
+                if (successful) {
+                    showToast();
+                    redirectToGoogle();
+                } else {
+                    alert('Copy failed. Please copy manually:\n\n' + text + '\n\nThen visit: ' + googleReviewURL);
+                }
+            } catch (err) {
+                console.error('Copy error:', err);
+                alert('Copy failed. Please copy manually:\n\n' + text + '\n\nThen visit: ' + googleReviewURL);
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // Show toast notification - stays visible continuously
+        function showToast() {
+            // Set HTML message with active clickable link (updated text color for light background)
+            toast.innerHTML = '<span style="font-size:1.7em;line-height:1;">🎉</span><span>Thank You for your feedback! <b>HASHTAG GOODWILL</b> appreciates your support visit us at <a href="https://hashtaggoodwill.com" target="_blank" style="color:#2d3748;text-decoration:underline;font-weight:700;">hashtaggoodwill.com</a> 🚀</span>';
+            toast.classList.add('custom');
+            toast.classList.add('show');
+            
+            // Keep it visible continuously (no auto-hide)
+            toast.style.opacity = '1';
+            toast.style.transition = 'opacity 0.4s ease, transform 0.5s cubic-bezier(.68,-0.55,.27,1.55)';
+        }
+
+        // Redirect to Google Reviews
+        function redirectToGoogle() {
+            setTimeout(() => {
+                window.open(googleReviewURL, '_blank');
+            }, 1000);
+        }
+
+        // Initialize cards and show toast on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            generateCards();
+            showToast();
+        });
+    </script>
+</body>
+</html>
+
